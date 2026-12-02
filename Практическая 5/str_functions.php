@@ -18,7 +18,7 @@ echo str_word_count($str, 0);    // 0 - Возващает количество 
 $str = 'Alisa kot';
 echo 'Входная строка - '. $str . '<br>';
 $str1 = '';
-$array = str_word_count($str, 1);
+$array = str_word_count($str, 1); //массив, который содержит каждое слово из строки
 foreach ($array as $word){
     $lowerWord = strtolower($word); // изменение на нижний регистр
     $first = $lowerWord[0];
@@ -47,7 +47,8 @@ echo "Символ t встречается в строке - ". substr_count($s
 <h2>Задача 6</h2>
 <?php
 $string = "Long or short";
-$words = explode(' ', $string);
+echo 'Входная строка - '. $string . '<br>';
+$words = explode(' ', $string); //Перевод строки в массив
 $minLen = PHP_INT_MAX;  // Максимально возможное целое число в php
 $maxLen = 0;
 foreach ($words as $word) {
@@ -64,11 +65,35 @@ echo "Длина самого длинного слова: $maxLen <br>";
 ?>
 <h2>Задача 7</h2>
 <?php
-
+$str = "aaLaisaaaaa";
+echo 'Входная строка - '. $str . '<br>';
+$maxLen = 0;
+$count = 0;
+foreach (str_split($str) as $char) { //Преобразовывает строку в массив
+    if ($char === 'a') {
+        $count++;
+        if ($count > $maxLen) {
+            $maxLen = $count;
+        }
+    } else {
+        $count = 0;
+    }
+}
+echo 'Максимально подряд идущих a - '. $maxLen;
 ?>
 <h2>Задача 8</h2>
 <?php
+$str = 'Hiiii(world)Beeeeee';
+echo 'Входная строка - '. $str . '<br>';
+$posStart = strpos($str, '('); /*поиск индекса*/ 
+$posLast = strpos($str, ')');
+$res = substr($str, 0, $posStart) . substr($str, $posLast + 1); // функция возвращает часть строки (строка, начало, длина)
+echo $res; 
 ?>
 <h2>Задача 9</h2>
 <?php
+$s = 'кот';
+$array = ['а','к', 'т', 'о'];
+$char = explode('', $s);
+
 ?>
