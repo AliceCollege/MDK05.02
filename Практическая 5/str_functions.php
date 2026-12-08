@@ -93,7 +93,24 @@ echo $res;
 <h2>Задача 9</h2>
 <?php
 $s = 'кот';
-$array = ['а','к', 'т', 'о'];
-$char = explode('', $s);
-
+echo 'слово - '. $s . '<br>';
+$array = ['к','о', 'ф', 'т', 'а'];
+echo 'Массив:' . '<br>';
+foreach ($array as $value){
+    echo "$value <br>";
+}
+$letters = implode('', $array);
+$result = '';
+foreach (mb_str_split($s) as $char) { //Преобразовывает строку из русских букв в массив
+    $pos = mb_strpos($letters, $char); // поиск подстроки
+    if ($pos !== false) {
+        $result .= $char;
+        $letters = mb_substr($letters, 0, $pos) . mb_substr($letters, $pos + 1); // функция возвращает часть строки (строка, начало, длина)
+    }
+}   
+if ($result === $s) {
+    echo 'Можно составить';
+} else {
+    echo 'Нельзя составить';
+}
 ?>
