@@ -21,8 +21,8 @@
         ['name' => 'The Last of Us', 'category' => 'adventures', 'price' => 2100, 'brand' => 'Naughty Dog', 'imageUrl' => 'img/theLast.webp', 'stock' => true, 'offer' => 'нет'],
         ['name' => 'Cyberpunk 2077', 'category' => 'shooters', 'price' => 1490, 'brand' => 'CD Projekt Red', 'imageUrl' => 'img/cyber.webp', 'stock' => true, 'offer' => '70%']
     ];
+    var_dump($array);
     ?>
-
     <h3>Задание 2</h3>
     <?php
     foreach ($array as $item) {
